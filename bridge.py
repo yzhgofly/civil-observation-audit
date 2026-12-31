@@ -15,7 +15,7 @@ def read(st,yr):
         if all(z.isdigit() and len(z)==1 for z in r):
             a[k]=tuple(map(int,r)) if k not in a else None
     return {k:v for k,v in a.items() if v}
-for st in ['PA','OH','TX']:
+for st in (['PA','OH','TX'] if __name__=='__main__' else []):
     try:
         data=[read(st,y) for y in range(2018,2025)]
         ids=set.intersection(*map(set,data))
