@@ -52,7 +52,7 @@ def audit(a,b,lo,hi,r,same):
     x=min(d for d,i,j in low);y=max(d for d,i,j in high)
     def cost(c):return match([(i,j) for d,i,j in low if d<c]+[(i,j) for d,i,j in high if d>c])
     return [len(L),len(H),round(y-x,3),min(cost(c) for c in sorted({x,y}|{d for d,i,j in low+high if x<d<y}))]
-for st in ['07010000','06934500','06893000','06610000','07020500','06818000']:
+for st in (['07010000','06934500','06893000','06610000','07020500','06818000'] if __name__=='__main__' else []):
     try:
         z=get(st)
         a=[x for x in z if 1980<=x[0]<2000]

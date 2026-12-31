@@ -11,4 +11,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python -u check.py
+      - run: python -u year.py
