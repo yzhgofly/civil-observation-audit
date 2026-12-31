@@ -14,4 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - run: pip install requests openpyxl beautifulsoup4 numpy scipy pandas xlrd pyogrio shapely geopandas pymupdf
-      - run: python -u breach.py
+      - run: python -u edge_competition.py
