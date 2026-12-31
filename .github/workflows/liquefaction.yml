@@ -1,9 +1,11 @@
-name: Audit
-on: [push, workflow_dispatch]
+name: Liquefaction
+on:
+  push:
+    branches: [liquefaction-audit]
 permissions:
   contents: read
 jobs:
-  audit:
+  screen:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 9
@@ -11,4 +13,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python -u extra.py
+      - run: pip install requests openpyxl beautifulsoup4 numpy scipy pandas xlrd
+      - run: python -u sources.py
