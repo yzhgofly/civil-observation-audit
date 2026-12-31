@@ -35,7 +35,7 @@ def placebo(a,lo,hi):
     z=[calc(set(rng.sample(yy,len(yy)//2))) for _ in range(100)]
     z=sorted(v for v in z if v!=None)
     return [len(yy),len(z),sum(v>0 for v in z),statistics.median(z) if z else None,z[-1] if z else None]
-for st in ['07010000','06934500','06893000','06610000','07020500','06818000','01646500','01463500','09380000','05465500']:
+for st in (['07010000','06934500','06893000','06610000','07020500','06818000','01646500','01463500','09380000','05465500'] if __name__=='__main__' else []):
     try:
         z=get(st)
         a=[x for x in z if 1980<=x[0]<2000]
