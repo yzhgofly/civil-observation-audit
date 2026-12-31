@@ -8,12 +8,10 @@ jobs:
   screen:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: pip install requests openpyxl beautifulsoup4 numpy scipy pandas xlrd
-      - run: python -u inputs.py
-      - if: always()
-        run: python -u issues.py
+      - run: pip install requests openpyxl beautifulsoup4 numpy scipy pandas xlrd pyogrio shapely geopandas
+      - run: python -u paired.py
