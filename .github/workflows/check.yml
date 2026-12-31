@@ -11,4 +11,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python -u bridge.py
+      - run: python -u water.py
