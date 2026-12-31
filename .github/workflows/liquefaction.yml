@@ -13,5 +13,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: pip install requests openpyxl beautifulsoup4 numpy scipy pandas xlrd pyogrio shapely geopandas pymupdf
-      - run: python -u inverse_proxy.py
+      - run: pip install requests openpyxl beautifulsoup4 numpy scipy pandas xlrd pyogrio shapely geopandas pymupdf pillow pytesseract
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+      - run: python -u fingerprint.py
