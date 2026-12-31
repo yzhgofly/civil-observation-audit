@@ -24,7 +24,8 @@ from scipy.sparse import coo_matrix
 valid=(y1!=1)&(y2!=1)
 cost=abs(np.maximum(0,y1-1)-np.maximum(0,y2-1)).astype(int)
 def flow(m,u,v):
-    g=bmat([[None,csr_matrix(u[None,:]),None,None],[None,None,csr_matrix(m,dtype=np.int32)*100000,None],[None,None,None,csr_matrix(v[:,None])],[None,None,None,None]],format='csr',dtype=np.int32)
+    g=bmat([[csr_matrix((1,1)),csr_matrix(u[None,:]),None,None],[None,None,csr_matrix(m,dtype=np.int32)*100000,None],[None,None,None,csr_matrix(v[:,None])],[None,None,None,csr_matrix((1,1))]],format='csr',dtype=np.int32)
+    assert g.shape==(2+len(u)+len(v),)*2
     return maximum_flow(g,0,g.shape[0]-1).flow_value
 rng=np.random.default_rng(77)
 for _ in range(60):
