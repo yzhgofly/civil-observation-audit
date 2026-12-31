@@ -4,7 +4,7 @@ from scipy.stats import qmc
 def calc(mode,cycles,step=.01):
     p=m.params(mode);S=p[-2];y=np.zeros((8,len(S)));y[2]=S
     def rhs(v,J):
-        return np.vstack((m.rhs(v[:6],J,p,mode),p[-1]*v[0],p[5]*v[1]**3*v[0]/(1+p[7]*v[3])))
+        return np.vstack((m.rhs(v[:6],J,p,mode),p[-1]*v[0],p[4]*v[1]**3*v[0]/(1+p[6]*v[3])))
     out=[]
     for J,period in cycles:
         for _ in range(round(period/step)):
@@ -20,8 +20,9 @@ for seed in [410,722,1284]:
     run=[(1,1),(0,30)]
     v=calc('full',run)
     p=m.params('full');S=p[-2]
-    T=v[:,5]+(p[-3]-1)*v[:,6]+(p[-4]-1)*v[:,7]
+    T=v[:,5]+(p[8]-1)*v[:,6]+(p[9]-1)*v[:,7]
     mass=-S*np.expm1(-T/S)-v[:,3]
+    assert abs(mass-v[:,4]).max()<1e-6
     print('LIQ formula',seed,abs(mass-v[:,4]).max())
     pos,neg=flags(v)
     print('LIQ baseline',seed,pos.sum(),neg.sum(),v[-1,0].max())
