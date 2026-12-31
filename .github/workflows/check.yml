@@ -12,4 +12,4 @@ jobs:
         with:
           persist-credentials: false
       - run: pip install scipy numpy
-      - run: python -u cycle.py
+      - run: python -u pairs.py

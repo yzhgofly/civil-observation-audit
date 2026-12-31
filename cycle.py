@@ -28,7 +28,7 @@ def limits(W):
         ans=linprog(np.eye(n+1)[-1],A_ub=R,b_ub=W[np.isfinite(W)],bounds=[(None,None)]*n+[(0,None)])
         assert ans.success and abs(ans.fun-max(res))<1e-6
     return max(res),max(res[:3]),res.index(max(res))
-for st in ['07010000','06934500','06893000','06610000','07020500','06818000','01646500','01463500','09380000','05465500']:
+for st in (['07010000','06934500','06893000','06610000','07020500','06818000','01646500','01463500','09380000','05465500'] if __name__=='__main__' else []):
     try:
         z=[p for p in get(st) if 1980<=p[0]<2000 or 2005<=p[0]<2025]
         for rel in [.05,.02]:
