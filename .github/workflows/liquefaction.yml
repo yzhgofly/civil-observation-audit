@@ -14,4 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - run: pip install requests openpyxl beautifulsoup4 numpy scipy pandas xlrd pyogrio shapely geopandas pymupdf pillow
-      - run: python -u alias_energy.py
+      - run: python -u alias_test.py
