@@ -19,7 +19,7 @@ def bound(z,T,eps,count=8):
     A=np.vstack([B,-B])
     lows=[];ups=[]
     for v in obj:
-        sol=linprog(-v@cell,A_ub=A,b_ub=np.full(count,eps),bounds=(-1,1),method='highs')
+        sol=linprog(-v@cell,A_ub=A,b_ub=np.full(2*count,eps),bounds=(-1,1),method='highs')
         assert sol.success
         # shrink primal in case of solver tolerance and Fourier tail
         x=np.clip(sol.x,-1,1)
