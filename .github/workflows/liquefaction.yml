@@ -14,4 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - run: pip install requests openpyxl beautifulsoup4 numpy scipy pandas xlrd pyogrio shapely geopandas pymupdf pillow h5py
-      - run: python -u holdout26.py
+      - run: python -u variable_source26.py
