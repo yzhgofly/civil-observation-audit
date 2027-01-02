@@ -14,4 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - run: pip install requests openpyxl beautifulsoup4 numpy scipy pandas xlrd pyogrio shapely geopandas pymupdf pillow
-      - run: python -u aligned_position.py
+      - run: python -u guard_train.py
